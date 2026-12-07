@@ -1,7 +1,8 @@
 import { Component } from 'react'
 import './App.css'
-import { Button, Card, Col, Container, Row, Spinner } from 'react-bootstrap'
+import { Button, Card, Col, Container, Form, FormControl, FormGroup, FormLabel, Row, Spinner } from 'react-bootstrap'
 import DetailVideo from './components/DetailVideo'
+import ModalForm from './components/ModalForm'
 
 class App extends Component {
   state = {
@@ -9,7 +10,9 @@ class App extends Component {
     selectedVideo: null,
     detailVideo:null,
     comments:[],
-    isLoading:false
+    isLoading:false,
+    form:{title:"",description:"",likes:0,cover:'',link:''},
+    onEditId: 0
   }
 
  baseUrl = 'http://localhost:3001/'
@@ -87,20 +90,58 @@ this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
 
  }
 
+ onEdit = async(id)=>{
+  this.setState(prev=>({...prev, onEditId:id}))
+  const response = await fetch(`${this.baseUrl}${this.endpointVideo}${id}`)
+  const data = await response.json()
+  this.setState(prev=>({...prev, form:data}))
+  
+ }
+
+takeFormValue = (e) => {
+  const { name, value } = e.target;
+  this.setState((prev) => ({
+    ...prev,
+    form: {
+      ...prev.form,
+      [name]: value
+    }
+  }));
+  console.log(this.state.form)
+};
+
+onSubmitEdit = async(e)=>{
+  e.preventDefault()
+  try{
+    const response = await fetch(`${this.baseUrl}${this.endpointVideo}${this.state.onEditId}`,{
+      method:'PATCH',
+      body: JSON.stringify(this.state.form)
+    })
+    if(!response.ok){
+      throw new Error()
+    }
+     this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
+  }catch(err){
+    console.error(err)
+  }
+}
+
 
   componentDidMount(){
     this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
   }
 
   render(){
-    const {videos, detailVideo, comments, isLoading,} = this.state
-    const {onDelete} = this
+    const {videos, detailVideo, comments, isLoading, form} = this.state
+    const {onDelete, onEdit, takeFormValue, onSubmitEdit} = this
   return (
     <>
     {isLoading && <Spinner/>}
 
+    {form && <ModalForm onSubmitEdit={onSubmitEdit} takeFormValue={takeFormValue} form={form}/>}
+
       <Container>
-       {detailVideo && <DetailVideo comments={comments} video={detailVideo}/>} 
+       {detailVideo && <DetailVideo  comments={comments} video={detailVideo}/>} 
           <Row> 
                 {videos && videos.map(v=>{
                   return <Col onClick={()=>{
@@ -111,7 +152,7 @@ this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
                       <h4>{v.title}</h4>
                       <Row className='p-1'>
                       <Button onClick={()=>onDelete(v.id)} className='btn-danger w-50'>Elimina</Button>
-                      <Button className='btn-warning w-50'>Modifica</Button>
+                      <Button onClick={()=>onEdit(v.id)} className='btn-warning w-50'>Modifica</Button>
                       </Row>
                   </Card>
                   </Col> 
