@@ -16,6 +16,7 @@ Sito in stile YouTube costruito con **React** (componenti class) e **Vite**, ali
 - Click su un video: si aprono i dettagli con player YouTube embed, descrizione e numero di like
 - Lista dei commenti associati al video selezionato (relazione via `videoId`)
 - Indicatore di caricamento (`Spinner`) durante le fetch
+- **Gestione video**: elimina (`DELETE`) e modifica tramite modale bootstrap (`PATCH`)
 
 ## 🚀 Avvio del progetto
 
@@ -56,10 +57,11 @@ epitube/
 ├── public/                    # Asset statici (favicon, icone)
 └── src/
     ├── main.jsx               # Mount di React nel DOM
-    ├── App.jsx                # Componente principale: stato e fetch dei video
+    ├── App.jsx                # Componente principale: stato, fetch CRUD e modale modifica
     ├── App.css / index.css    # Stili globali
     ├── components/
-    │   └── DetailVideo.jsx    # Dettaglio video: embed, descrizione, commenti
+    │   ├── DetailVideo.jsx    # Dettaglio video: embed, descrizione, commenti
+    │   └── ModalForm.jsx      # Modale bootstrap con form di modifica del video
     └── assets/                # Immagini di supporto
 ```
 
@@ -74,6 +76,13 @@ Il backend espone le risorse `videos` e `comments`. In sviluppo il frontend chia
 - **Flusso**: `json-server` (porta 3001) → `fetch` in `App.jsx` → stato del componente → render con react-bootstrap.
 - **Navigazione**: cliccando un video, `onSelectVideo(id)` carica i dettagli (`/videos/:id`) e i commenti relativi (`/comments?videoId=:id`).
 - I commenti sono collegati ai video tramite il campo `videoId` (relazione manuale, gestita con query string).
+
+### ✏️ CRUD dalla UI
+
+| Azione | Cosa succede |
+|--------|--------------|
+| **Elimina** | `DELETE /videos/:id` e refresh della griglia |
+| **Modifica** | Apre la modale (`showModal`) con i dati del video caricati da `/videos/:id`; il submit invia `PATCH /videos/:id` con header JSON e, se ok, chiude la modale e aggiorna la lista |
 
 ## 📝 Licenza / Note
 

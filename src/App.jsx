@@ -12,7 +12,8 @@ class App extends Component {
     comments:[],
     isLoading:false,
     form:{title:"",description:"",likes:0,cover:'',link:''},
-    onEditId: 0
+    onEditId: 0,
+    showModal: false
   }
 
  baseUrl = 'http://localhost:3001/'
@@ -91,11 +92,11 @@ this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
  }
 
  onEdit = async(id)=>{
-  this.setState(prev=>({...prev, onEditId:id}))
+  this.setState(prev=>({...prev, onEditId:id, showModal:true}))
   const response = await fetch(`${this.baseUrl}${this.endpointVideo}${id}`)
   const data = await response.json()
   this.setState(prev=>({...prev, form:data}))
-  
+
  }
 
 takeFormValue = (e) => {
@@ -115,11 +116,13 @@ onSubmitEdit = async(e)=>{
   try{
     const response = await fetch(`${this.baseUrl}${this.endpointVideo}${this.state.onEditId}`,{
       method:'PATCH',
+      headers:{'Content-Type':'application/json'},
       body: JSON.stringify(this.state.form)
     })
     if(!response.ok){
       throw new Error()
     }
+     this.setState(prev=>({...prev, showModal:false}))
      this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
   }catch(err){
     console.error(err)
@@ -132,13 +135,13 @@ onSubmitEdit = async(e)=>{
   }
 
   render(){
-    const {videos, detailVideo, comments, isLoading, form} = this.state
+    const {videos, detailVideo, comments, isLoading, form, showModal} = this.state
     const {onDelete, onEdit, takeFormValue, onSubmitEdit} = this
   return (
     <>
     {isLoading && <Spinner/>}
 
-    {form && <ModalForm onSubmitEdit={onSubmitEdit} takeFormValue={takeFormValue} form={form}/>}
+    <ModalForm show={showModal} onClose={()=>this.setState(prev=>({...prev, showModal:false}))} onSubmitEdit={onSubmitEdit} takeFormValue={takeFormValue} form={form}/>
 
       <Container>
        {detailVideo && <DetailVideo  comments={comments} video={detailVideo}/>} 
@@ -152,7 +155,7 @@ onSubmitEdit = async(e)=>{
                       <h4>{v.title}</h4>
                       <Row className='p-1'>
                       <Button onClick={()=>onDelete(v.id)} className='btn-danger w-50'>Elimina</Button>
-                      <Button onClick={()=>onEdit(v.id)} className='btn-warning w-50'>Modifica</Button>
+                      <Button onClick={()=>this.onEdit(v.id)} className='btn-warning w-50'>Modifica</Button>
                       </Row>
                   </Card>
                   </Col> 
