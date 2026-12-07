@@ -1,7 +1,7 @@
 {
   "videos": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Come usare Json Server in 5 minuti",
       "description": "Una guida rapida per creare una API REST falsa in pochi secondi e usarla nei progetti frontend.",
       "likes": 128,
@@ -9,62 +9,39 @@
       "link": "https://www.youtube.com/embed/dQw4w9WgXcQ?si=FvTo0JALCOFoXFpm"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "React per principianti - Le basi",
       "description": "Impara i fondamenti di React: componenti, props e state. Perfetto per chi si avvicina al frontend.",
       "likes": 342,
       "cover": "https://img.youtube.com/vi/SccRBc3YbRk/hqdefault.jpg",
       "link": "https://www.youtube.com/embed/hvL1339luv0?si=kRr72OnA1Zm1cQHa"
-    },
-    {
-      "id": 3,
-      "title": "Vite: il bundler più veloce per sviluppare",
-      "description": "Scopri perché Vite è diventato lo standard per lo sviluppo moderno di app web rapide.",
-      "likes": 87,
-      "cover": "https://img.youtube.com/vi/_FihjyX5vB4/hqdefault.jpg",
-      "link": "https://www.youtube.com/watch?v=_FihjyX5vB4"
-    },
-    {
-      "id": 4,
-      "title": "Costruiamo un sito stile YouTube con JSON Server",
-      "description": "Tutorial completo: creiamo il backend finto e colleghiamolo al frontend per una mini piattaforma video.",
-      "likes": 56,
-      "cover": "https://img.youtube.com/vi/9bZkp7q19f0/hqdefault.jpg",
-      "link": "https://www.youtube.com/watch?v=9bZkp7q19f0"
-    },
-    {
-      "id": 5,
-      "title": "JavaScript Moderno: ES2024 in pratica",
-      "description": "Le novità più interessanti di JavaScript e come usarle già oggi nei tuoi progetti.",
-      "likes": 210,
-      "cover": "https://img.youtube.com/vi/-xJL2jzLdZc/hqdefault.jpg",
-      "link": "https://www.youtube.com/watch?v=-xJL2jzLdZc"
     }
   ],
   "comments": [
     {
-      "id": 1,
+      "id": "1",
       "videoId": 1,
       "text": "Json server è stato un salvavita per il mio progetto! 🔥",
       "likes": 12
     },
-     {
-      "id": 4,
+    {
+      "id": "4",
       "videoId": 1,
       "text": "Ottimo video! 🔥",
       "likes": 12
     },
     {
-      "id": 2,
+      "id": "2",
       "videoId": 2,
       "text": "Finalmente capisco i componenti React, grazie!",
       "likes": 45
     },
     {
-      "id": 3,
+      "id": "3",
       "videoId": 4,
       "text": "Sto proprio facendo questo progetto, bravi!",
       "likes": 8
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

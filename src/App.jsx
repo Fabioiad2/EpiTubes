@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import './App.css'
-import { Card, Col, Container, Row, Spinner } from 'react-bootstrap'
+import { Button, Card, Col, Container, Row, Spinner } from 'react-bootstrap'
 import DetailVideo from './components/DetailVideo'
 
 class App extends Component {
@@ -60,13 +60,41 @@ class App extends Component {
     this.getComment(id)
  }
 
+ onDelete = async (id)=>{
+  try{
+    this.setState(prev=>({
+      ...prev, isLoading:true
+    }))
+      const response = await fetch(`${this.baseUrl}${this.endpointVideo}${id}`,{
+    method:'DELETE',
+    headers:{
+      'Content-Type':'Application/json'
+    }
+  })
+  if(!response.ok){
+    throw new Error()
+  }
+this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
+  }catch(err){
+    console.error(err)
+  }
+  finally{
+    this.setState(prev=>({
+      ...prev, isLoading:false
+    }))
+  }
+
+
+ }
+
 
   componentDidMount(){
     this.getVideos(`${this.baseUrl}${this.endpointVideo}`, false)
   }
 
   render(){
-    const {videos, detailVideo, comments, isLoading} = this.state
+    const {videos, detailVideo, comments, isLoading,} = this.state
+    const {onDelete} = this
   return (
     <>
     {isLoading && <Spinner/>}
@@ -81,6 +109,10 @@ class App extends Component {
                       <Card>
                     <img src={v.cover} alt="" />
                       <h4>{v.title}</h4>
+                      <Row className='p-1'>
+                      <Button onClick={()=>onDelete(v.id)} className='btn-danger w-50'>Elimina</Button>
+                      <Button className='btn-warning w-50'>Modifica</Button>
+                      </Row>
                   </Card>
                   </Col> 
                 })}
