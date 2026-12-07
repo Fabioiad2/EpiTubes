@@ -1,16 +1,80 @@
-# React + Vite
+# 🎬 Epitube
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sito in stile YouTube costruito con **React** (componenti class) e **Vite**, alimentato da una **API REST** basata su `json-server`.
 
-Currently, two official plugins are available:
+## 🧰 Stack tecnico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Layer    | Tecnologia                          |
+|----------|-------------------------------------|
+| Frontend | React 19, react-bootstrap, Vite      |
+| Backend  | json-server (fake REST API)          |
+| Styling  | Bootstrap 5 / react-bootstrap + CSS  |
 
-## React Compiler
+## 📋 Funzionalità
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Griglia di video con copertina e titolo, responsive (`sm`/`md`/`lg`)
+- Click su un video: si aprono i dettagli con player YouTube embed, descrizione e numero di like
+- Lista dei commenti associati al video selezionato (relazione via `videoId`)
+- Indicatore di caricamento (`Spinner`) durante le fetch
 
-## Expanding the Oxlint configuration
+## 🚀 Avvio del progetto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Servono **due terminali**, frontend e backend:
+
+```bash
+# 1. Installa le dipendenze
+npm install
+
+# 2. Terminal A — API (json-server su porta 3001)
+npm run api
+
+# 3. Terminal B — Frontend (Vite dev server)
+npm run dev
+```
+
+L'app è raggiungibile da `http://localhost:5173` (URL indicato da Vite a schermo).
+
+> 💡 Per il deploy di produzione usa `npm run build` e pubblica la cartella `dist/`.
+
+## 📜 Script npm
+
+| Script            | Descrizione                                  |
+|-------------------|---------------------------------------------|
+| `npm run dev`     | Avvia il dev server Vite                     |
+| `npm run build`   | Build di produzione in `dist/`               |
+| `npm run api`     | Avvia json-server su `http://localhost:3001` |
+| `npm run preview` | Anteprima della build di produzione          |
+| `npm run lint`    | Linter Oxlint                                |
+
+## 🗂️ Struttura del progetto
+
+```
+epitube/
+├── db.json                    # Dati (video e commenti) del json-server
+├── vite.config.js             # Proxy /api → http://localhost:3001
+├── index.html                 # Entry point HTML
+├── public/                    # Asset statici (favicon, icone)
+└── src/
+    ├── main.jsx               # Mount di React nel DOM
+    ├── App.jsx                # Componente principale: stato e fetch dei video
+    ├── App.css / index.css    # Stili globali
+    ├── components/
+    │   └── DetailVideo.jsx    # Dettaglio video: embed, descrizione, commenti
+    └── assets/                # Immagini di supporto
+```
+
+## 🔌 API
+
+Il backend espone le risorse `videos` e `comments`. In sviluppo il frontend chiama direttamente `http://localhost:3001` (in `App.jsx`), oppure — se preferisci il proxy Vite — usa il path `/api`.
+
+📖 Documentazione completa di endpoint, campi, filtri ed esempi cURL: vedi **[API.md](./API.md)**.
+
+## 🔄 Architettura dati
+
+- **Flusso**: `json-server` (porta 3001) → `fetch` in `App.jsx` → stato del componente → render con react-bootstrap.
+- **Navigazione**: cliccando un video, `onSelectVideo(id)` carica i dettagli (`/videos/:id`) e i commenti relativi (`/comments?videoId=:id`).
+- I commenti sono collegati ai video tramite il campo `videoId` (relazione manuale, gestita con query string).
+
+## 📝 Licenza / Note
+
+Progetto didattico — nessun'autenticazione né persistenza reale oltre a `db.json`. Modifica `db.json` per cambiare i dati di esempio.

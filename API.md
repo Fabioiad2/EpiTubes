@@ -1,4 +1,4 @@
-# 📚 Tutube API — Documentazione
+# 📚 Epitube API — Documentazione
 
 API REST basata su [json-server](https://github.com/typicode/json-server) che alimenta un sito in stile YouTube.
 
@@ -139,7 +139,7 @@ await fetch(`/api/videos/${id}`, { method: 'DELETE' });
 ## 📦 Struttura dei file rilevanti
 
 ```
-tutube/
+epitube/
 ├── db.json           # dati (tabelle) del json-server — modifica qui per il seeding
 ├── vite.config.js    # proxy /api → http://localhost:3001
 └── package.json      # script "api": json-server db.json --port 3001
